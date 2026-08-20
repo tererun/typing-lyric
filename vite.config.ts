@@ -13,7 +13,7 @@ function serveDictRaw(): Plugin {
 
   function middleware(req: IncomingMessage, res: ServerResponse, next: () => void) {
     const url = (req.url ?? '').split('?')[0] ?? ''
-    if (!url.startsWith('/kuromoji-dict/') && !url.startsWith('/dict/')) {
+    if (!url.startsWith('/dict/')) {
       next()
       return
     }
@@ -30,6 +30,7 @@ function serveDictRaw(): Plugin {
     const stat = fs.statSync(abs)
     res.writeHead(200, {
       'Content-Type': 'application/octet-stream',
+      'Content-Encoding': 'identity',
       'Content-Length': stat.size,
       'Cache-Control': 'no-store',
     })

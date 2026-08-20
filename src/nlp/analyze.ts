@@ -28,7 +28,7 @@ function buildTokenizer(): Promise<Tokenizer<IpadicFeatures>> {
     (mod) =>
       new Promise<Tokenizer<IpadicFeatures>>((resolve, reject) => {
         const kuromoji = (mod.default ?? mod) as typeof import('kuromoji')
-        kuromoji.builder({ dicPath: '/kuromoji-dict' }).build((err, tokenizer) => {
+        kuromoji.builder({ dicPath: '/dict' }).build((err, tokenizer) => {
           if (err || !tokenizer) {
             reject(err ?? new Error('kuromoji の初期化に失敗しました'))
             return
